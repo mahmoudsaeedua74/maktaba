@@ -1,17 +1,22 @@
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth";
-import { connectDB, getMongoUri } from "@/lib/mongodb";
+import { connectDB, getMongoErrorMessage, getMongoUri } from "@/lib/mongodb";
 import { isBlankHtml, sanitizeHtml } from "@/lib/sanitize";
 import { isHttpUrl } from "@/lib/video";
 import { LibraryItem, serializeItem } from "@/models/LibraryItem";
 
 export async function GET() {
-  if (!getMongoUri()) {
-    return NextResponse.json({ error: "MONGODB_URI غير موجود" }, { status: 500 });
+  try {
+    if (!getMongoUri()) {
+      return NextResponse.json({ error: "MONGODB_URI غير موجود" }, { status: 500 });
+    }
+    await connectDB();
+    const items = await LibraryItem.find().sort({ createdAt: -1 });
+    return NextResponse.json(items.map(serializeItem));
+  } catch (error) {
+    console.error("GET /api/items", error);
+    return NextResponse.json({ error: getMongoErrorMessage(error) }, { status: 500 });
   }
-  await connectDB();
-  const items = await LibraryItem.find().sort({ createdAt: -1 });
-  return NextResponse.json(items.map(serializeItem));
 }
 
 export async function POST(request: Request) {

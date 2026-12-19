@@ -39,16 +39,22 @@ export default function AdminDashboard() {
   );
 
   async function loadItems() {
-    const response = await fetch("/api/items");
-    const data = await response.json();
-    if (!response.ok) {
-      setError(data.error || "تعذر تحميل المحتوى. تأكد من رابط MongoDB.");
+    try {
+      const response = await fetch("/api/items");
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(data.error || "تعذر تحميل المحتوى. تأكد من رابط MongoDB.");
+        setItems([]);
+        setLoading(false);
+        return;
+      }
+      setItems(Array.isArray(data) ? data : []);
+      setLoading(false);
+    } catch {
+      setError("تعذر تحميل المحتوى. تأكد من رابط MongoDB.");
       setItems([]);
       setLoading(false);
-      return;
     }
-    setItems(Array.isArray(data) ? data : []);
-    setLoading(false);
   }
 
   useEffect(() => {

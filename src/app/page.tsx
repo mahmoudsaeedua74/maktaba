@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import LibraryAccordion from "@/components/LibraryAccordion";
-import { connectDB, getMongoUri } from "@/lib/mongodb";
+import { connectDB, getMongoErrorMessage, getMongoUri } from "@/lib/mongodb";
 import { sanitizeHtml } from "@/lib/sanitize";
 import type { LibraryItem } from "@/lib/types";
 import { LibraryItem as LibraryItemModel, serializeItem } from "@/models/LibraryItem";
@@ -25,10 +25,10 @@ async function LibraryList() {
     });
 
     return <LibraryAccordion items={items} />;
-  } catch {
+  } catch (error) {
     return (
       <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] px-6 py-16 text-center text-[var(--muted)]">
-        تعذر الاتصال بقاعدة البيانات. تأكد من رابط MongoDB.
+        {getMongoErrorMessage(error)}
       </div>
     );
   }
