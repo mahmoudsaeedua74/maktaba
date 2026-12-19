@@ -2,7 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FileText, ImagePlus, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Pencil, Plus, Trash2, X } from "lucide-react";
+import FileUploadButton from "@/components/FileUploadButton";
 import RichTextEditor from "@/components/RichTextEditor";
 import type { LibraryItem } from "@/lib/types";
 
@@ -141,14 +142,14 @@ export default function AdminDashboard() {
     <div className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 md:px-6">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-[var(--accent)]">لوحة الأدمن</p>
+          <p className="text-sm font-medium text-black">لوحة الأدمن</p>
           <h1 className="text-3xl font-bold">إدارة المكتبة</h1>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white"
           >
             <Plus className="h-4 w-4" />
             إضافة
@@ -156,7 +157,7 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={logout}
-            className="cursor-pointer rounded-full border border-[var(--line)] px-4 py-2 text-sm"
+            className="cursor-pointer rounded-full border border-black px-4 py-2 text-sm text-black"
           >
             خروج
           </button>
@@ -164,20 +165,20 @@ export default function AdminDashboard() {
       </div>
 
       {error && !showForm ? (
-        <p className="mb-4 text-sm text-[var(--danger)]">{error}</p>
+        <p className="mb-4 text-sm text-black">{error}</p>
       ) : null}
 
       {showForm ? (
         <form
           onSubmit={onSubmit}
-          className="mb-8 space-y-4 rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 md:p-6"
+          className="mb-8 space-y-4 rounded-3xl border border-black/10 bg-white p-5 md:p-6"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">{title}</h2>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-full p-2 hover:bg-[#efe7db]"
+              className="rounded-full p-2 hover:bg-neutral-100"
               aria-label="إغلاق"
             >
               <X className="h-4 w-4" />
@@ -189,7 +190,7 @@ export default function AdminDashboard() {
             <input
               value={form.title}
               onChange={(event) => setForm({ ...form, title: event.target.value })}
-              className="w-full rounded-2xl border border-[var(--line)] bg-white px-4 py-3 outline-none focus:border-[var(--accent)]"
+              className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3 text-black outline-none focus:border-black"
               required
             />
           </label>
@@ -204,69 +205,29 @@ export default function AdminDashboard() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <label className="block space-y-2">
-              <span className="text-sm font-medium">صورة</span>
-              <input
-                type="file"
-                accept="image/*"
-                className="block w-full text-sm"
-                onChange={async (event) => {
-                  const file = event.target.files?.[0];
-                  if (!file) return;
-                  try {
-                    const url = await uploadFile(file, "image");
-                    setForm((current) => ({ ...current, imageUrl: url }));
-                  } catch (err) {
-                    setError(err instanceof Error ? err.message : "فشل رفع الصورة");
-                  }
-                }}
-              />
-              {form.imageUrl ? (
-                <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-                  <ImagePlus className="h-4 w-4" />
-                  تم رفع الصورة
-                  <button
-                    type="button"
-                    className="text-[var(--danger)]"
-                    onClick={() => setForm({ ...form, imageUrl: "" })}
-                  >
-                    حذف
-                  </button>
-                </div>
-              ) : null}
-            </label>
-
-            <label className="block space-y-2">
-              <span className="text-sm font-medium">ملف PDF</span>
-              <input
-                type="file"
-                accept="application/pdf"
-                className="block w-full text-sm"
-                onChange={async (event) => {
-                  const file = event.target.files?.[0];
-                  if (!file) return;
-                  try {
-                    const url = await uploadFile(file, "pdf");
-                    setForm((current) => ({ ...current, pdfUrl: url }));
-                  } catch (err) {
-                    setError(err instanceof Error ? err.message : "فشل رفع الملف");
-                  }
-                }}
-              />
-              {form.pdfUrl ? (
-                <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-                  <FileText className="h-4 w-4" />
-                  تم رفع الملف
-                  <button
-                    type="button"
-                    className="text-[var(--danger)]"
-                    onClick={() => setForm({ ...form, pdfUrl: "" })}
-                  >
-                    حذف
-                  </button>
-                </div>
-              ) : null}
-            </label>
+            <FileUploadButton
+              label="صورة"
+              hint="PNG أو JPG بحد أقصى 4 ميجا"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              kind="image"
+              value={form.imageUrl}
+              preview
+              uploadFile={uploadFile}
+              onUploaded={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))}
+              onClear={() => setForm((current) => ({ ...current, imageUrl: "" }))}
+              onError={setError}
+            />
+            <FileUploadButton
+              label="ملف PDF"
+              hint="ملف PDF بحد أقصى 4 ميجا"
+              accept="application/pdf"
+              kind="pdf"
+              value={form.pdfUrl}
+              uploadFile={uploadFile}
+              onUploaded={(pdfUrl) => setForm((current) => ({ ...current, pdfUrl }))}
+              onClear={() => setForm((current) => ({ ...current, pdfUrl: "" }))}
+              onError={setError}
+            />
           </div>
 
           <label className="block space-y-2">
@@ -274,18 +235,18 @@ export default function AdminDashboard() {
             <input
               value={form.videoUrl}
               onChange={(event) => setForm({ ...form, videoUrl: event.target.value })}
-              className="w-full rounded-2xl border border-[var(--line)] bg-white px-4 py-3 outline-none focus:border-[var(--accent)]"
+              className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3 text-black outline-none focus:border-black"
               placeholder="https://www.youtube.com/watch?v=..."
               dir="ltr"
             />
           </label>
 
-          {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
+          {error ? <p className="text-sm text-black">{error}</p> : null}
 
           <button
             type="submit"
             disabled={saving}
-            className="cursor-pointer rounded-2xl bg-[var(--accent)] px-5 py-3 font-semibold text-white disabled:opacity-60"
+            className="cursor-pointer rounded-2xl bg-black px-5 py-3 font-semibold text-white disabled:opacity-60"
           >
             {saving ? "جاري الحفظ..." : "حفظ"}
           </button>
@@ -293,9 +254,9 @@ export default function AdminDashboard() {
       ) : null}
 
       {loading ? (
-        <p className="text-[var(--muted)]">جاري التحميل...</p>
+        <p className="text-neutral-500">جاري التحميل...</p>
       ) : items.length === 0 ? (
-        <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] px-6 py-16 text-center text-[var(--muted)]">
+        <div className="rounded-3xl border border-black/10 bg-white px-6 py-16 text-center text-neutral-500">
           لا يوجد محتوى بعد. اضغط إضافة لتبدأ.
         </div>
       ) : (
@@ -303,11 +264,11 @@ export default function AdminDashboard() {
           {items.map((item) => (
             <div
               key={item._id}
-              className="flex items-center justify-between gap-3 rounded-3xl border border-[var(--line)] bg-[var(--card)] px-5 py-4"
+              className="flex items-center justify-between gap-3 rounded-3xl border border-black/10 bg-white px-5 py-4"
             >
               <div>
                 <h3 className="font-semibold">{item.title}</h3>
-                <p className="mt-1 text-sm text-[var(--muted)]">
+                <p className="mt-1 text-sm text-neutral-500">
                   {[item.imageUrl && "صورة", item.pdfUrl && "PDF", item.videoUrl && "فيديو"]
                     .filter(Boolean)
                     .join(" · ") || "وصف فقط"}
@@ -317,7 +278,7 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="rounded-full border border-[var(--line)] p-2 hover:bg-[#efe7db]"
+                  className="rounded-full border border-black/15 p-2 hover:bg-neutral-100"
                   aria-label="تعديل"
                 >
                   <Pencil className="h-4 w-4" />
@@ -325,7 +286,7 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => onDelete(item._id)}
-                  className="rounded-full border border-[var(--line)] p-2 text-[var(--danger)] hover:bg-[#fdecec]"
+                  className="rounded-full border border-black/15 p-2 text-black hover:bg-neutral-100"
                   aria-label="حذف"
                 >
                   <Trash2 className="h-4 w-4" />

@@ -15,7 +15,7 @@ export default function AdminDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="px-4 py-16 text-center text-[var(--muted)]">جاري التحميل...</div>
+        <div className="px-4 py-16 text-center text-neutral-500">جاري التحميل...</div>
       }
     >
       <AdminDashboardGate />

@@ -10,7 +10,7 @@ export default function LibraryAccordion({ items }: { items: LibraryItem[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] px-6 py-16 text-center text-[var(--muted)]">
+      <div className="rounded-3xl border border-black/10 bg-white px-6 py-16 text-center text-neutral-500">
         المكتبة فارغة حالياً. سيتم إضافة المحتوى قريباً.
       </div>
     );
@@ -25,24 +25,24 @@ export default function LibraryAccordion({ items }: { items: LibraryItem[] }) {
         return (
           <article
             key={item._id}
-            className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--card)] shadow-[0_10px_30px_rgba(31,41,51,0.04)]"
+            className="overflow-hidden rounded-3xl border border-black/10 bg-white"
           >
             <button
               type="button"
               onClick={() => setOpenId(open ? null : item._id)}
-              className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-5 text-right transition-colors hover:bg-[#f8f4ec] md:px-6"
+              className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-5 text-right transition-colors hover:bg-neutral-50 md:px-6"
               aria-expanded={open}
             >
               <span className="text-lg font-semibold md:text-xl">{item.title}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[var(--accent)] transition-transform duration-200 ${
+                className={`h-5 w-5 shrink-0 text-black transition-transform duration-200 ${
                   open ? "rotate-180" : ""
                 }`}
               />
             </button>
 
             {open ? (
-              <div className="space-y-5 border-t border-[var(--line)] px-5 py-5 md:px-6">
+              <div className="space-y-5 border-t border-black/10 px-5 py-5 md:px-6">
                 {item.description ? (
                   <div
                     className="prose-library"
@@ -74,7 +74,7 @@ export default function LibraryAccordion({ items }: { items: LibraryItem[] }) {
                     href={item.videoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#eef7f3] px-4 py-2 text-sm font-medium text-[var(--accent)]"
+                    className="inline-flex items-center gap-2 rounded-full border border-black px-4 py-2 text-sm font-medium text-black"
                   >
                     <PlayCircle className="h-4 w-4" />
                     مشاهدة الفيديو
@@ -86,9 +86,9 @@ export default function LibraryAccordion({ items }: { items: LibraryItem[] }) {
                     href={item.pdfUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm font-medium hover:bg-[#f8f4ec]"
+                    className="inline-flex items-center gap-2 rounded-full border border-black px-4 py-2 text-sm font-medium text-black hover:bg-neutral-50"
                   >
-                    <FileText className="h-4 w-4 text-[var(--accent)]" />
+                    <FileText className="h-4 w-4 text-black" />
                     فتح ملف PDF
                   </a>
                 ) : null}

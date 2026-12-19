@@ -41,7 +41,7 @@ export default function LoginForm() {
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="w-full rounded-2xl border border-[var(--line)] bg-white px-4 py-3 outline-none focus:border-[var(--accent)]"
+          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3 text-black outline-none focus:border-black"
           placeholder="admin@maktaba.com"
           required
         />
@@ -53,17 +53,17 @@ export default function LoginForm() {
           type="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="w-full rounded-2xl border border-[var(--line)] bg-white px-4 py-3 outline-none focus:border-[var(--accent)]"
+          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3 text-black outline-none focus:border-black"
           required
         />
       </label>
 
-      {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
+      {error ? <p className="text-sm text-black">{error}</p> : null}
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full cursor-pointer rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white transition-colors hover:bg-[var(--accent-dark)] disabled:opacity-60"
+        className="w-full cursor-pointer rounded-2xl bg-black px-4 py-3 font-semibold text-white transition-colors hover:bg-neutral-800 disabled:opacity-60"
       >
         {loading ? "جاري الدخول..." : "دخول"}
       </button>

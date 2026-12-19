@@ -34,7 +34,7 @@ function ToolbarButton({
       aria-label={label}
       onClick={onClick}
       className={`rounded-lg p-2 transition-colors ${
-        active ? "bg-[var(--accent)] text-white" : "hover:bg-[#efe7db]"
+        active ? "bg-black text-white" : "hover:bg-neutral-100"
       }`}
     >
       {children}
@@ -63,13 +63,13 @@ export default function RichTextEditor({ value, onChange }: Props) {
 
   if (!editor) {
     return (
-      <div className="min-h-[220px] rounded-2xl border border-[var(--line)] bg-white" />
+      <div className="min-h-[220px] rounded-2xl border border-black/15 bg-white" />
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
-      <div className="flex flex-wrap gap-1 border-b border-[var(--line)] bg-[#f8f4ec] p-2">
+    <div className="overflow-hidden rounded-2xl border border-black/15 bg-white">
+      <div className="flex flex-wrap gap-1 border-b border-black/10 bg-neutral-50 p-2">
         <ToolbarButton
           label="عريض"
           active={editor.isActive("bold")}
