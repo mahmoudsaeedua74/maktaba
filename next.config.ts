@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ["mongoose", "isomorphic-dompurify"],
+  serverExternalPackages: ["mongoose"],
   turbopack: {
     rules: {
       "*.css": {
