@@ -88,7 +88,7 @@ export default function AdminDashboard() {
     data.append("file", file);
     data.append("kind", kind);
     const response = await fetch("/api/upload", { method: "POST", body: data });
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || "فشل رفع الملف");
     return result.url as string;
   }

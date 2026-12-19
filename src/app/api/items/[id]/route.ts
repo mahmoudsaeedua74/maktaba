@@ -1,21 +1,10 @@
-import { unlink } from "fs/promises";
-import path from "path";
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/auth";
+import { removeStoredFile } from "@/lib/files";
 import { connectDB, getMongoUri } from "@/lib/mongodb";
 import { isBlankHtml, sanitizeHtml } from "@/lib/sanitize";
 import { isHttpUrl } from "@/lib/video";
 import { LibraryItem, serializeItem } from "@/models/LibraryItem";
-
-async function removeLocalFile(fileUrl: string) {
-  if (!fileUrl.startsWith("/uploads/")) return;
-  const filePath = path.join(process.cwd(), "public", fileUrl);
-  try {
-    await unlink(filePath);
-  } catch {
-    // File may already be gone.
-  }
-}
 
 export async function GET(
   _request: Request,
@@ -75,10 +64,10 @@ export async function PUT(
   }
 
   if (item.imageUrl && item.imageUrl !== imageUrl) {
-    await removeLocalFile(item.imageUrl);
+    await removeStoredFile(item.imageUrl);
   }
   if (item.pdfUrl && item.pdfUrl !== pdfUrl) {
-    await removeLocalFile(item.pdfUrl);
+    await removeStoredFile(item.pdfUrl);
   }
 
   item.title = title;
@@ -109,8 +98,8 @@ export async function DELETE(
     return NextResponse.json({ error: "العنصر غير موجود" }, { status: 404 });
   }
 
-  await removeLocalFile(item.imageUrl || "");
-  await removeLocalFile(item.pdfUrl || "");
+  await removeStoredFile(item.imageUrl || "");
+  await removeStoredFile(item.pdfUrl || "");
 
   return NextResponse.json({ ok: true });
 }
